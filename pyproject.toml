@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ntwi-ml-degree"
+version = "0.1.0"
+description = "Maximum likelihood degree of no-three-way interaction models via an Euler-characteristic integral"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shankar Sivarajan", email = "sivarajn@umich.edu" }]
+dependencies = ["numpy>=1.24", "numba>=0.58", "sympy>=1.12", "python-flint>=0.7", "networkx>=3.0"]
+
+[tool.setuptools.packages.find]
+include = ["ntwi_mldeg*"]
+
+[project.scripts]
+ntwi-mldeg = "ntwi_mldeg.__main__:main"
