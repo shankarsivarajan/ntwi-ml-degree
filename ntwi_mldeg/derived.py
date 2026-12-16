@@ -154,3 +154,18 @@ def _sym(f, K):
     if K == J or weights(I, K) is None:
         return None
     return mldeg_from(W(I, K), *sorted((I, K)), J)
+
+
+def check_38(check, log=print):
+    """The checks of the computed weights W_{3,8} against the proved ones (README)."""
+    W38 = W(3, 8)
+    check("W_3,8: for K = 1 the formula gives 1", mldeg_from(W38, 3, 8, 1) == 1)
+    check("W_3,8: for K = 2 it gives the 2 x 3 x 8 value of Corollary 5.3",
+          mldeg_from(W38, 3, 8, 2) == mldeg_from(W(2, 3), 2, 3, 8))
+    for K in range(3, 8):
+        new, old = mldeg_from(W38, 3, 8, K), mldeg_from(W(3, K), 3, K, 8)
+        check(f"W_3,8: mldeg(3 x 8 x {K}) = mldeg(3 x {K} x 8) = {old} from W_3,{K}", new == old, f"{new} != {old}")
+    check("W_3,8: the weights sum to 0", sum(W38.values()) == 0)
+    V8 = stored_V(3, 8)
+    check("W_3,8: sum_s V_8(s) = -7!, V_8(s) = 0 for s < 8, V_8(8) = -3 7!",
+          sum(V8.values()) == -factorial(7) and min(V8) == 8 and V8[8] == -3 * factorial(7))

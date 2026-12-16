@@ -18,7 +18,10 @@ import sys
 from collections import defaultdict
 from math import comb
 
+import hashlib
+
 import networkx as nx
+import pynauty
 from networkx.algorithms.isomorphism import GraphMatcher
 
 sys.setrecursionlimit(100000)
@@ -64,25 +67,35 @@ def graph(n, lines, marks=None):
     return G
 
 
+def canon(n, lines, marks=None):
+    """16-byte digest of the pynauty canonical certificate of the coloured point/line incidence graph."""
+    lines = sorted(sorted(L) for L in lines)
+    adj = {p: [] for p in range(n)}
+    for k, L in enumerate(lines):
+        adj[n + k] = list(L)
+    cols = defaultdict(set)
+    for p in range(n):
+        cols["p" + (marks[p] if marks else "")].add(p)
+    cols["z"] = set(range(n, n + len(lines)))
+    keys = sorted(k for k in cols if cols[k])
+    g = pynauty.Graph(n + len(lines), adjacency_dict=adj, vertex_coloring=[cols[k] for k in keys])
+    lab = tuple((k, len(cols[k])) for k in keys)
+    return hashlib.blake2b(repr(lab).encode() + pynauty.certificate(g), digest_size=16).digest()
+
+
 class IsoMemo:
     def __init__(self):
-        self.d = defaultdict(list)
-
-    def _key(self, G):
-        return nx.weisfeiler_lehman_graph_hash(G, node_attr="c", iterations=4)
+        self.d = {}
 
     def find(self, G):
-        k = self._key(G)
-        for H, v in self.d[k]:
-            if GraphMatcher(G, H, node_match=lambda a, b: a["c"] == b["c"]).is_isomorphic():
-                return k, H, v
-        return k, None, None
+        v = self.d.get(G)
+        return G, (None if v is None else G), v
 
     def get(self, G):
-        return self.find(G)[2]
+        return self.d.get(G)
 
     def put(self, G, v):
-        self.d[self._key(G)].append((G, v))
+        self.d[G] = v
 
 
 def delete(n, lines, a):
@@ -118,7 +131,7 @@ def disjoint_families(fl, start, used):
 BASE = {}      # name -> (graph, chi) for the base cases, filled by register_base
 def register_base(name, n, lines, value):
     """Register the Euler characteristic of a base case (a matroid with no deletable point)."""
-    BASE[name] = (graph(*norm(n, lines)), value)
+    BASE[canon(*norm(n, lines))] = value
 MISSING = []
 
 
@@ -129,7 +142,7 @@ class Strata:
 
     def chi(self, n, lines):
         n, lines = norm(n, lines)
-        G = graph(n, lines)
+        G = canon(n, lines)
         v = self.memo.get(G)
         if v is not None:
             return v
@@ -145,10 +158,9 @@ class Strata:
                 a = p
                 break
         if a is None:
-            for H, val in BASE.values():
-                if GraphMatcher(G, H, node_match=lambda x, y: x["c"] == y["c"]).is_isomorphic():
-                    self.memo.put(G, val)
-                    return val
+            if G in BASE:
+                self.memo.put(G, BASE[G])
+                return BASE[G]
             MISSING.append((n, lines))
             raise KeyError(f"base case needed: n={n}, lines={sorted(map(sorted, lines))}")
         (m, Nl), S = delete(n, lines, a)
@@ -168,34 +180,47 @@ class Strata:
 
 def V(st, mmax, log=print):
     """V_m(s) for m = 1..mmax: chi of {A in T_3,m with distinct columns, beta = s}, by a DP over marked classes.
-    Points 0,1,2 are e1,e2,e3; columns are added one at a time and may not lie on a line e_i e_j."""
-    marks4 = "eeec"
+    Points 0,1,2 are e1,e2,e3; columns are added one at a time and may not lie on a line e_i e_j.
+    The last stage is streamed: each extension is evaluated directly (st.chi memoizes up to isomorphism)."""
     coord = {frozenset(p) for p in itertools.combinations(range(3), 2)}
-    states = {0: (4, frozenset(), marks4, 1)}
-    memo = IsoMemo()
+    states = [(4, frozenset(), 1)]
     out = {}
     for m in range(1, mmax + 1):
-        if m > 1:
-            new = IsoMemo()
+        marks = "eeec" + "c" * (m - 1)
+        Vm = defaultdict(int)
+        if m == 1:
+            Vm[beta(4, frozenset())] += st.chi(4, frozenset())
+        elif m < mmax:
+            new = {}
             newstates = []
-            for (n, lines, marks, mult) in states.values():
+            for n, lines, mult in states:
                 fl = [F for F in flats(n, lines) if F not in coord]
                 for fam in disjoint_families(fl, 0, frozenset()):
                     n2, l2 = extend(n, lines, frozenset(fam))
-                    mk2 = marks + "c"
-                    G = graph(n2, l2, mk2)
-                    k, H, idx = new.find(G)
+                    G = canon(n2, l2, marks)
+                    idx = new.get(G)
                     if idx is None:
-                        new.put(G, len(newstates))
-                        newstates.append([n2, l2, mk2, mult])
+                        new[G] = len(newstates)
+                        newstates.append([n2, l2, mult])
                     else:
-                        newstates[idx][3] += mult
-            states = {i: tuple(s) for i, s in enumerate(newstates)}
-        Vm = defaultdict(int)
-        for (n, lines, marks, mult) in states.values():
-            Vm[beta(n, lines)] += mult * st.chi(n, lines)
+                        newstates[idx][2] += mult
+            states = [tuple(x) for x in newstates]
+            del new
+            for n, lines, mult in states:
+                Vm[beta(n, lines)] += mult * st.chi(n, lines)
+        else:
+            raw = 0
+            t0 = __import__("time").time()
+            for si, (n, lines, mult) in enumerate(states):
+                if si % 500 == 0:
+                    log(f"  m={m}: extending+evaluating {si}/{len(states)}; {raw} extensions, {st.calls} strata")
+                fl = [F for F in flats(n, lines) if F not in coord]
+                for fam in disjoint_families(fl, 0, frozenset()):
+                    n2, l2 = extend(n, lines, frozenset(fam))
+                    raw += 1
+                    Vm[beta(n2, l2)] += mult * st.chi(n2, l2)
         out[m] = dict(sorted(Vm.items()))
-        log(f"m={m}: {len(states)} marked classes, {st.calls} strata computed; V_{m} = {out[m]}")
+        log(f"m={m}: {len(states)} classes, {st.calls} strata computed; V_{m} = {out[m]}")
     return out
 
 

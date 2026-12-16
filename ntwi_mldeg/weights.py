@@ -10,6 +10,7 @@ entries nonzero) whose matroid M_A has beta invariant s.  The weights known are
     W_{2,J}  for every J            Corollary 5.3 (Brysiewicz-Maraj), computed from the formula
     W_{3,J}  for J = 3, ..., 7      Propositions 7.1, 7.4, 7.7, 7.8, 7.9     stored in data/weights.json
     W_{4,4}                         Proposition 8.4                           stored in data/weights.json
+    W_{3,8}                         computed (README, not formally proved)    stored in data/weights.json
 
 and W_{J,I} = W_{I,J}.  Since mldeg(I x J x K) is symmetric in I, J, K, a degree is known whenever two of the
 three sizes form one of these pairs.  `python -m ntwi_mldeg verify` recomputes the stored weights.
@@ -27,6 +28,9 @@ def stirling2(n, k):
     return sum((-1) ** (k - i) * comb(k, i) * i**n for i in range(k + 1)) // factorial(k)
 
 
+COMPUTED = set()   # pairs whose weights are computed but not formally proved
+
+
 @cache
 def _stored():
     data = json.loads((DATA / "weights.json").read_text())
@@ -34,6 +38,8 @@ def _stored():
     for key, entry in data["W"].items():
         I, J = map(int, key.split(","))
         W[I, J] = ({s: w for s, w in enumerate(entry["weights"], start=1) if w}, entry["statement"])
+        if not entry.get("proved", True):
+            COMPUTED.add((I, J))
     V = {}
     for key, entry in data["V"].items():
         I, m = map(int, key.split(","))
@@ -69,17 +75,21 @@ def mldeg_from(W, I, J, K):
 
 def mldeg(I, J, K):
     """(degree, (I', J', K'), statement): the maximum likelihood degree of the I x J x K model, computed by
-    Theorem 2.1 from W_{I',J'} with K' the remaining size, where {I', J', K'} = {I, J, K}.  Raises LookupError if
-    no two of the sizes form a pair with known weights."""
+    Theorem 2.1 from W_{I',J'} with K' the remaining size, where {I', J', K'} = {I, J, K}; proved weights are
+    preferred to computed ones.  Raises LookupError if no two of the sizes form a pair with known weights."""
     sizes = (I, J, K)
     if min(sizes) < 2:
         raise ValueError("the sizes must be at least 2")
+    cands = []
     for a, b, c in ((0, 1, 2), (0, 2, 1), (1, 2, 0)):
         p, q = sorted((sizes[a], sizes[b]))
         found = weights(p, q)
         if found:
-            W, statement = found
-            return mldeg_from(W, p, q, sizes[c]), (p, q, sizes[c]), statement
+            _stored()
+            cands.append(((p, q) in COMPUTED, p, q, sizes[c], found))
+    if cands:
+        _, p, q, c, (W, statement) = min(cands, key=lambda x: x[0])
+        return mldeg_from(W, p, q, c), (p, q, c), statement
     raise LookupError(f"no weights are known for any two of {I}, {J}, {K}; "
                       f"known: W_2,J for every J and " + ", ".join(f"W_{p},{q}" for p, q in known_pairs()))
 

@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Shankar Sivarajan", email = "sivarajn@umich.edu" }]
-dependencies = ["numpy>=1.24", "numba>=0.58", "sympy>=1.12", "python-flint>=0.7", "networkx>=3.0"]
+dependencies = ["numpy>=1.24", "numba>=0.58", "sympy>=1.12", "python-flint>=0.7", "networkx>=3.0", "pynauty>=2.8"]
 
 [tool.setuptools.packages.find]
 include = ["ntwi_mldeg*"]
