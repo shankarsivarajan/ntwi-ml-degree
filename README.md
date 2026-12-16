@@ -186,7 +186,7 @@ mldeg(3 x 8 x 8) = 31235348823066292471
 $W_{3,8}$ comes from the same deletion recursion as $W_{3,5}$–$W_{3,7}$. It needs 16234 base cases on eleven elements, stored in [`data/base_cases_11.json`](data/base_cases_11.json) with the method used for each:
 
 - **exact** (15288 cases): computed in exact arithmetic, as for the ten-element cases;
-- **msolve** (946 cases): $\chi = (-1)^{\dim}$ times the number of critical points of a generic master function on $X(M)$, which is smooth here (Huh's theorem). The count was done with [msolve](https://msolve.lip6.fr) modulo a large prime. In all but 5 cases it was repeated, with another prime or a smaller equivalent system, and the counts agreed.
+- **msolve** (946 cases): $\chi = (-1)^{\dim}$ times the number of critical points of a generic master function on $X(M)$, which is smooth here (Huh's theorem). The count was done with [msolve](https://msolve.lip6.fr) modulo a large prime.
 
 These values are not formally proved, so $W_{3,8}$ is a computation, not a theorem. Its leading weight, $164920767258240$ at $s = 36$, is up to sign the ML degree of the very affine variety $X(3,11)$.
 
