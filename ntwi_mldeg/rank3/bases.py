@@ -2,7 +2,8 @@
 
 A base case is a simple rank-3 matroid with a frame in which no element outside a frame lies on at most two lines.
 On at most nine elements there are twelve (SMALL, Table 5 of the paper); on ten elements there are 151
-(data/base_cases_10.json).
+(data/base_cases_10.json); on eleven elements, needed for W_{3,8}, there are 16234 (data/base_cases_11.json, each
+with its source: exact or msolve; see the README).
 
 chi(X(M)) of a base case is computed from the parametrization of param.py: by param.chi when it leads to at most two
 parameters and at most one equation (projection to the first parameter, special fibres over number fields), and
@@ -41,6 +42,11 @@ SMALL = [
 def ten():
     """The 151 base cases on ten elements: dicts with n, lines, params, chi, method (and chi_alt for 'general')."""
     return json.load(open(DATA / "base_cases_10.json"))
+
+
+def eleven():
+    """The 16234 base cases on eleven elements: dicts with n, lines, chi, source."""
+    return json.load(open(DATA / "base_cases_11.json"))
 
 
 def solve(n, lines, choice=0, method=None):

@@ -1,7 +1,9 @@
-"""Section 7.3: the weights W_{3,J}, J = 5, 6, 7, from Euler characteristics of rank-three matroid strata.
+"""Section 7.3: the weights W_{3,J}, J = 5, 6, 7 (and the computed W_{3,8}), from Euler characteristics of rank-three
+matroid strata.
 
     recursion    the deletion recursion (Lemma 7.5, Proposition 7.6) and the sum over strata (8), (9) giving V_m
-    bases        the base cases: the 12 of Table 5 and the 151 on ten elements (data/base_cases_10.json)
+    bases        the base cases: the 12 of Table 5, the 151 on ten elements (data/base_cases_10.json), and the 16234
+                 on eleven elements (data/base_cases_11.json)
     param        chi of a base case with at most two parameters and one equation, by projection to a line
                  (special fibres over number fields: nf)
     general      chi of any constructible set {E = 0, U != 0} in C^k, by projection with branching
@@ -21,10 +23,11 @@ from . import recursion as S
 _STATE = {}
 
 
-def strata(from_scratch=False, check=None, log=print, procs=24):
+def strata(from_scratch=False, check=None, log=print, procs=24, eleven=False):
     """The recursion, with the base values registered: the 12 of Table 5 computed now, the 151 on ten elements
-    recomputed if from_scratch (hours) and otherwise read from data/base_cases_10.json.  Cached per process."""
-    if "st" in _STATE and not from_scratch:
+    recomputed if from_scratch (hours) and otherwise read from data/base_cases_10.json, and, if eleven, the 16234 on
+    eleven elements read from data/base_cases_11.json.  Cached per process."""
+    if "st" in _STATE and not from_scratch and (_STATE["eleven"] or not eleven):
         return _STATE["st"]
     S.BASE.clear()
     for name, n, lines, v in B.SMALL:
@@ -36,14 +39,18 @@ def strata(from_scratch=False, check=None, log=print, procs=24):
     values = recompute_ten(check, log, procs) if from_scratch else [b["chi"] for b in ten]
     for i, (b, v) in enumerate(zip(ten, values)):
         S.register_base(f"B10_{i}", b["n"], b["lines"], v)
+    if eleven:
+        for i, b in enumerate(B.eleven()):
+            S.register_base(f"B11_{i}", b["n"], b["lines"], b["chi"])
     _STATE["st"] = S.Strata()
+    _STATE["eleven"] = eleven
     _STATE["V"] = {}
     return _STATE["st"]
 
 
 def V(mmax, log=print):
     """V_m(s) for m <= mmax (cached)."""
-    st = strata(log=log)
+    st = strata(log=log, eleven=mmax >= 8)
     if max(_STATE["V"], default=0) < mmax:
         _STATE["V"] = S.V(st, mmax, log=log)
     return _STATE["V"]
@@ -59,14 +66,15 @@ def W_from_V(Vs, J):
 
 
 def verify(check, log=print, jmax=7, from_scratch=False, procs=24):
-    """Propositions 7.7, 7.8 (jmax >= 6) and 7.9 (jmax = 7): the weights W_{3,J}, J <= jmax, by the recursion."""
-    st = strata(from_scratch, check, log, procs)
+    """Propositions 7.7, 7.8 (jmax >= 6) and 7.9 (jmax >= 7): the weights W_{3,J}, J <= jmax, by the recursion;
+    jmax = 8 also recomputes the computed weights W_{3,8} from the eleven-element base values."""
+    st = strata(from_scratch, check, log, procs, eleven=jmax >= 8)
     Vs = V(jmax, log)
     for J in range(5, jmax + 1):
-        stmt = {5: "Proposition 7.7", 6: "Proposition 7.8", 7: "Proposition 7.9"}[J]
+        stmt = {5: "Proposition 7.7", 6: "Proposition 7.8", 7: "Proposition 7.9", 8: "W_3,8 (computed)"}[J]
         check(f"{stmt}: W_3,{J} as in data/weights.json", W_from_V(Vs, J) == weights(3, J)[0])
         if J >= 6:
-            check(f"Table {J}: V_{J} as printed", Vs[J] == stored_V(3, J))
+            check(f"{'Table ' + str(J) if J <= 7 else 'data/weights.json'}: V_{J} as stored", Vs[J] == stored_V(3, J))
     if jmax >= 6:
         big = [st.chi(9, frozenset(frozenset(L) for L in lines))
                for lines in ([], [[0, 1, 2]], [[0, 1, 2], [0, 3, 4]], [[0, 1, 2], [3, 4, 5]])]

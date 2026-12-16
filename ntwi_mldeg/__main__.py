@@ -26,6 +26,8 @@ VERIFY = {
     "w36": ("Proposition 7.8, Table 6: W_3,6 and the four strata of nine points", "2 minutes", None),
     "w37": ("Proposition 7.9, Table 7: W_3,7, with the 151 ten-element base values (data/base_cases_10.json; "
             "recomputed with --from-scratch)", "8 minutes", None),
+    "w38": ("W_3,8 (computed; see README): the recursion with the 16234 eleven-element base values of "
+            "data/base_cases_11.json", "10 minutes", None),
     "w44": ("Proposition 8.4, Tables 8, 9: W_4,4, by the rank-four recursion, all 50 base cases computed",
             "2 minutes", lambda c, log, o: _rank4().verify(c, log)),
     "formulas": ("Table 3, formulas (4)-(6), (10), Propositions 6.2, 7.8, 7.9, 8.4, Corollaries 7.10, 8.5, "
@@ -38,6 +40,9 @@ CHECK = {
     "recursion": ("Sections 7.4, 8.2: the rank-three recursion gives W_3,3, W_3,4 and the rank-four recursion "
                   "W_4,2, W_4,3, all proved differently", "2 minutes",
                   lambda c, log, o: (_rank3().check_recursion_small(c, log), _rank4().check_symmetry(c, log))),
+    "w38": ("W_3,8: K = 1, 2 and the symmetry mldeg(3 x 8 x K) = mldeg(3 x K x 8) for K = 3..7 against the "
+            "proved weights; sum of weights; sum_s V_8(s) = -7!, V_8(s) = 0 for s < 8, V_8(8) = -3 7!", "seconds",
+            lambda c, log, o: _derived().check_38(c, log)),
     "bases3": ("Section 7.3: the base cases of Table 5 by both solvers", "1 minute",
                lambda c, log, o: _rank3().check_solvers(c, log)),
     "direct": ("Section 7.3: the direct computation agrees with the recursion on 150 strata", "10 minutes",
@@ -126,14 +131,14 @@ def run(kind, names, opts):
         sys.exit(f"unknown {kind} target(s) {', '.join(unknown)}; see `python -m ntwi_mldeg list`")
     rep = Report()
     t0 = time.time()
-    rank3_targets = [n for n in names if n in ("w35", "w36", "w37")]
+    rank3_targets = [n for n in names if n in ("w35", "w36", "w37", "w38")] if kind == "verify" else []
     for name in names:
         what, _, fn = table[name]
         print(f"{kind} {name}: {what}", flush=True)
         t = time.time()
         if name in rank3_targets:
             if name != rank3_targets[-1]:
-                print("        (done together with the last of w35, w36, w37 requested)")
+                print("        (done together with the last of w35-w38 requested)")
                 continue
             jmax = max(int(n[2]) for n in rank3_targets)
             _rank3().verify(rep.check, rep.log, jmax=jmax, from_scratch=opts["from_scratch"], procs=opts["procs"])

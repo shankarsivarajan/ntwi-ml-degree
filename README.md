@@ -16,7 +16,7 @@ where the integer weights $W_{I,J}(s)$ are the Euler characteristics of the sets
 
 ## Installation
 
-Requires Python 3.10 or later. Install the package and its dependencies (`numpy`, `numba`, `sympy`, `python-flint`, `networkx`) with:
+Requires Python 3.10 or later. Install the package and its dependencies (`numpy`, `numba`, `sympy`, `python-flint`, `networkx`, `pynauty`) with:
 
 ```bash
 pip install -e .
@@ -126,6 +126,22 @@ $$
 \end{aligned}
 $$
 
+**$3\times 8\times K$** (computed, not proved; see the section on $W_{3,8}$ below)
+
+$$
+\begin{aligned}
+\mathrm{mldeg}(3\times8\times K) &= 164920767258240\cdot 36^K - 1495170131212800\cdot 35^K + 6076197124824960\cdot 34^K - 14539554328199040\cdot 33^K \\
+&\quad + 22569125972813280\cdot 32^K - 23474251820557440\cdot 31^K + 16089006700005120\cdot 30^K - 6513829697934720\cdot 29^K \\
+&\quad + 750825744187680\cdot 28^K + 672782910347520\cdot 27^K - 333229454953920\cdot 26^K - 23844508410240\cdot 25^K \\
+&\quad + 108380898939600\cdot 24^K - 75242345048640\cdot 23^K + 27753611901120\cdot 22^K - 1871831545920\cdot 21^K \\
+&\quad - 3250907019360\cdot 20^K + 1610172244800\cdot 19^K - 530841780000\cdot 18^K + 258539248800\cdot 17^K \\
+&\quad - 97616912400\cdot 16^K + 2757928320\cdot 15^K + 11162571840\cdot 14^K - 2378577600\cdot 13^K \\
+&\quad - 990528000\cdot 12^K + 549148320\cdot 11^K - 23615928\cdot 10^K - 53013744\cdot 9^K \\
+&\quad + 23402358\cdot 8^K - 5759208\cdot 7^K + 92652\cdot 6^K + 140112\cdot 5^K \\
+&\quad + 14364\cdot 4^K + 254\cdot 3^K - 381\cdot 2^K + 1
+\end{aligned}
+$$
+
 **$4\times 4\times K$** (Proposition 8.4)
 
 $$
@@ -156,6 +172,25 @@ The resulting ML degrees for $K = 2, \dots, 7$ (Table 3 of the paper, together w
 | $3\times 6\times K$ | 1267 | 426811 | 68382295 | 6785333491 | 486261533527 | 27692462846371 |
 | $3\times 7\times K$ | 3991 | 3192631 | 1078502755 | 209126347711 | 27692462846371 | 2790121140243151 |
 | $4\times 4\times K$ | 675 | 172951 | 21353871 | 1705024111 | 101323813695 | 4889010715471 |
+
+### The weights $W_{3,8}$ (computed after the paper)
+
+The repository also contains $W_{3,8}$, so `ntwi-mldeg` gives $\mathrm{mldeg}(3\times 8\times K)$ for every $K$:
+
+```console
+$ ntwi-mldeg 3 8 8
+mldeg(3 x 8 x 8) = 31235348823066292471
+  from W_3,8 (computed; see README) and Theorem 2.1 with K = 8
+```
+
+$W_{3,8}$ comes from the same deletion recursion as $W_{3,5}$–$W_{3,7}$. It needs 16234 base cases on eleven elements, stored in [`data/base_cases_11.json`](data/base_cases_11.json) with the method used for each:
+
+- **exact** (15288 cases): computed in exact arithmetic, as for the ten-element cases;
+- **msolve** (946 cases): $\chi = (-1)^{\dim}$ times the number of critical points of a generic master function on $X(M)$, which is smooth here (Huh's theorem). The count was done with [msolve](https://msolve.lip6.fr) modulo a large prime. In all but 5 cases it was repeated, with another prime or a smaller equivalent system, and the counts agreed.
+
+These values are not formally proved, so $W_{3,8}$ is a computation, not a theorem. Its leading weight, $164920767258240$ at $s = 36$, is up to sign the ML degree of the very affine variety $X(3,11)$.
+
+`ntwi-mldeg verify w38` recomputes $W_{3,8}$ and $V_8$ from the stored base values (about 10 minutes). `ntwi-mldeg check w38` compares $W_{3,8}$ with the proved weights for $K \le 7$. Neither tests the base values themselves.
 
 ## Verifying the weights
 
@@ -217,8 +252,9 @@ By default, the point-count checks (`counts*`) read precomputed counts from `dat
 
 | File | Contents |
 | --- | --- |
-| [`data/weights.json`](data/weights.json) | $W_{I,J}$ for the six pairs $(3,3), \dots, (3,7), (4,4)$, and the stratum sums $V_m$ of Tables 6, 7, and 9 |
+| [`data/weights.json`](data/weights.json) | $W_{I,J}$ for the six pairs $(3,3), \dots, (3,7), (4,4)$ and the computed $W_{3,8}$, and the stratum sums $V_m$ of Tables 6, 7, and 9 and $V_8$ |
 | [`data/base_cases_10.json`](data/base_cases_10.json) | The 151 rank-three base cases on ten elements (lines, parameter count, $\chi$, solver used) |
+| [`data/base_cases_11.json`](data/base_cases_11.json) | The 16234 rank-three base cases on eleven elements, for $W_{3,8}$ (lines, $\chi$, method: exact or msolve) |
 | [`data/base_cases_4x4.json`](data/base_cases_4x4.json) | The 50 rank-four base cases of Section 8.1 (lines, planes, $\chi$) |
 | [`data/strata_degree0.json`](data/strata_degree0.json) | The 9 rank-three and 7 rank-four strata of Sections 7.4 and 8.2, with $\chi$ and rank-four point counts |
 | [`data/counts_3x4.json`](data/counts_3x4.json), [`data/counts_3x5.json`](data/counts_3x5.json) | Point counts for Appendices A.1 and A.2 |
