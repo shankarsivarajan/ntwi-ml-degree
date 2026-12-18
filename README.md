@@ -1,4 +1,4 @@
-# NTWI ML Degree
+#  No-Three-Way Interaction ML Degree
 
 Companion code for:
 
