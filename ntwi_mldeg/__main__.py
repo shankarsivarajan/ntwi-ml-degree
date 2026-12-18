@@ -43,6 +43,8 @@ CHECK = {
     "w38": ("W_3,8: K = 1, 2 and the symmetry mldeg(3 x 8 x K) = mldeg(3 x K x 8) for K = 3..7 against the "
             "proved weights; sum of weights; sum_s V_8(s) = -7!, V_8(s) = 0 for s < 8, V_8(8) = -3 7!", "seconds",
             lambda c, log, o: _derived().check_38(c, log)),
+    "w45": ("W_4,5: K = 1, 2 and mldeg(4 x 5 x K) for K = 3, 4 against the proved weights W_3,4, W_3,5, W_4,4; "
+            "sum of weights; sum_s V^(4)_5(s) = 4!", "seconds", lambda c, log, o: _derived().check_45(c, log)),
     "bases3": ("Section 7.3: the base cases of Table 5 by both solvers", "1 minute",
                lambda c, log, o: _rank3().check_solvers(c, log)),
     "direct": ("Section 7.3: the direct computation agrees with the recursion on 150 strata", "10 minutes",

@@ -169,3 +169,18 @@ def check_38(check, log=print):
     V8 = stored_V(3, 8)
     check("W_3,8: sum_s V_8(s) = -7!, V_8(s) = 0 for s < 8, V_8(8) = -3 7!",
           sum(V8.values()) == -factorial(7) and min(V8) == 8 and V8[8] == -3 * factorial(7))
+
+
+def check_45(check, log=print):
+    """The checks of the computed weights W_{4,5} against the proved ones (README)."""
+    W45 = W(4, 5)
+    check("W_4,5: for K = 1 the formula gives 1", mldeg_from(W45, 4, 5, 1) == 1)
+    check("W_4,5: for K = 2 it gives the 2 x 4 x 5 value of Corollary 5.3",
+          mldeg_from(W45, 4, 5, 2) == mldeg_from(W(2, 4), 2, 4, 5))
+    for K, (p, q) in ((3, (3, 4)), (3, (3, 5)), (4, (4, 4))):
+        r = 4 + 5 + K - p - q
+        new, old = mldeg_from(W45, 4, 5, K), mldeg_from(W(p, q), p, q, r)
+        check(f"W_4,5: mldeg(4 x 5 x {K}) = mldeg({p} x {q} x {r}) = {old} from W_{p},{q}", new == old, f"{new} != {old}")
+    check("W_4,5: the weights sum to 0", sum(W45.values()) == 0)
+    V5 = stored_V(4, 5)
+    check("W_4,5: sum_s V^(4)_5(s) = 4!", sum(V5.values()) == factorial(4))

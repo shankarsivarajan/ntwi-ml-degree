@@ -37,7 +37,7 @@ def cross4(n1, n2, n3):
 def plan(M, F):
     """Greedy order after the frame F; returns list of (x, kind, data) and the parameter count."""
     placed = list(F)
-    rk = lambda S: M.rank(sum(1 << i for i in S))  # noqa: E731
+    rk = lambda S: M.rank(sum(1 << i for i in set(S)))  # noqa: E731  (set: an index may repeat)
     rest = [p for p in range(M.n) if p not in F]
     steps, npar = [], 0
     while rest:
@@ -110,7 +110,7 @@ def plan(M, F):
 def realize(M, choice=0):
     """choice = 0: the frame giving the fewest parameters; choice = k > 0: the k-th next frame (a different
     frame, order, and coordinates), for an independent computation."""
-    rk = lambda S: M.rank(sum(1 << i for i in S))  # noqa: E731
+    rk = lambda S: M.rank(sum(1 << i for i in set(S)))  # noqa: E731  (set: an index may repeat)
     cands = []
     for F in itertools.combinations(range(M.n), 5):
         if all(rk(list(q)) == 4 for q in itertools.combinations(F, 4)):

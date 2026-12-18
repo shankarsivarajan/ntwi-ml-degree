@@ -17,7 +17,7 @@ from . import recursion as m4
 
 def setup(M):
     n = M.n
-    rk = lambda S: M.rank(sum(1 << i for i in S))  # noqa: E731
+    rk = lambda S: M.rank(sum(1 << i for i in set(S)))  # noqa: E731  (set: an index may repeat)
     frame = next(F for F in itertools.combinations(range(n), 5)
                  if all(rk(list(q)) == 4 for q in itertools.combinations(F, 4)))
     order = list(frame)
