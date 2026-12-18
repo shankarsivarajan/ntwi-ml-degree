@@ -126,7 +126,7 @@ $$
 \end{aligned}
 $$
 
-**$3\times 8\times K$** (computed, not proved; see the section on $W_{3,8}$ below)
+**$3\times 8\times K$** (computed, not proved; see [below](#weights-computed-after-the-paper))
 
 $$
 \begin{aligned}
@@ -154,6 +154,22 @@ $$
 \end{aligned}
 $$
 
+**$4\times 5\times K$** (computed, not proved; see [below](#weights-computed-after-the-paper))
+
+$$
+\begin{aligned}
+\mathrm{mldeg}(4\times5\times K) &= 350488832544\cdot 35^K - 2723172404400\cdot 34^K + 9411097004640\cdot 33^K - 19095577292160\cdot 32^K \\
+&\quad + 25332040555920\cdot 31^K - 23215378158720\cdot 30^K + 15198184812960\cdot 29^K - 7296236904960\cdot 28^K \\
+&\quad + 2674396392960\cdot 27^K - 845989955760\cdot 26^K + 294773644080\cdot 25^K - 111726316080\cdot 24^K \\
+&\quad + 31081041360\cdot 23^K - 3359100600\cdot 22^K - 1152944160\cdot 21^K + 723518040\cdot 20^K \\
+&\quad - 94853880\cdot 19^K - 453823200\cdot 18^K + 690207120\cdot 17^K - 510129060\cdot 16^K \\
+&\quad + 247448592\cdot 15^K - 94591080\cdot 14^K + 27203880\cdot 13^K - 5666040\cdot 12^K \\
+&\quad + 2066280\cdot 11^K - 223320\cdot 10^K - 670680\cdot 9^K + 450690\cdot 8^K \\
+&\quad - 165960\cdot 7^K + 18540\cdot 6^K - 1752\cdot 5^K + 4680\cdot 4^K \\
+&\quad - 370\cdot 3^K - 105\cdot 2^K + 1
+\end{aligned}
+$$
+
 ### Small values (Table 3)
 
 The resulting ML degrees for $K = 2, \dots, 7$ (Table 3 of the paper, together with the $2 \times J \times K$ rows):
@@ -173,9 +189,9 @@ The resulting ML degrees for $K = 2, \dots, 7$ (Table 3 of the paper, together w
 | $3\times 7\times K$ | 3991 | 3192631 | 1078502755 | 209126347711 | 27692462846371 | 2790121140243151 |
 | $4\times 4\times K$ | 675 | 172951 | 21353871 | 1705024111 | 101323813695 | 4889010715471 |
 
-### The weights $W_{3,8}$ (computed after the paper)
+### Weights computed after the paper
 
-The repository also contains $W_{3,8}$, so `ntwi-mldeg` gives $\mathrm{mldeg}(3\times 8\times K)$ for every $K$:
+The repository also contains $W_{3,8}$ and $W_{4,5}$, so `ntwi-mldeg` gives $\mathrm{mldeg}(3\times 8\times K)$ and $\mathrm{mldeg}(4\times 5\times K)$ for every $K$:
 
 ```console
 $ ntwi-mldeg 3 8 8
@@ -183,14 +199,19 @@ mldeg(3 x 8 x 8) = 31235348823066292471
   from W_3,8 (computed; see README) and Theorem 2.1 with K = 8
 ```
 
-$W_{3,8}$ comes from the same deletion recursion as $W_{3,5}$–$W_{3,7}$. It needs 16234 base cases on eleven elements, stored in [`data/base_cases_11.json`](data/base_cases_11.json) with the method used for each:
+Each comes from the same deletion recursion as the paper's weights of the same rank, with base values stored with the method used for each:
 
-- **exact** (15288 cases): computed in exact arithmetic, as for the ten-element cases;
-- **msolve** (946 cases): $\chi = (-1)^{\dim}$ times the number of critical points of a generic master function on $X(M)$, which is smooth here (Huh's theorem). The count was done with [msolve](https://msolve.lip6.fr) modulo a large prime.
+| Weights | Base cases | exact | msolve | Leading weight |
+| --- | --- | ---: | ---: | --- |
+| $W_{3,8}$ | [`data/base_cases_11.json`](data/base_cases_11.json) | 15288 | 946 | $164920767258240$ at $s = 36$ |
+| $W_{4,5}$ | [`data/base_cases_4x5.json`](data/base_cases_4x5.json) | 40869 | 5868 | $350488832544$ at $s = 35$ |
 
-These values are not formally proved, so $W_{3,8}$ is a computation, not a theorem. Its leading weight, $164920767258240$ at $s = 36$, is up to sign the ML degree of the very affine variety $X(3,11)$.
+- **exact**: computed in exact arithmetic, as for the base cases in the paper;
+- **msolve**: $\chi = (-1)^{\dim}$ times the number of critical points of a generic master function on $X(M)$, which is smooth here (Huh's theorem). The count was done with [msolve](https://msolve.lip6.fr) modulo a large prime.
 
-`ntwi-mldeg verify w38` recomputes $W_{3,8}$ and $V_8$ from the stored base values (about 10 minutes). `ntwi-mldeg check w38` compares $W_{3,8}$ with the proved weights for $K \le 7$. Neither tests the base values themselves.
+These values are not formally proved, so the two weight vectors are computations, not theorems. The leading weights are, up to sign, the ML degrees of the very affine varieties $X(3,11)$ and $X(4,9)$.
+
+`ntwi-mldeg verify w38` recomputes $W_{3,8}$ from the stored base values. `ntwi-mldeg check w38` and `check w45` compare the weights with the proved ones (for $K \le 7$ and $K \le 4$). None of these tests the base values themselves.
 
 ## Verifying the weights
 
@@ -252,10 +273,11 @@ By default, the point-count checks (`counts*`) read precomputed counts from `dat
 
 | File | Contents |
 | --- | --- |
-| [`data/weights.json`](data/weights.json) | $W_{I,J}$ for the six pairs $(3,3), \dots, (3,7), (4,4)$ and the computed $W_{3,8}$, and the stratum sums $V_m$ of Tables 6, 7, and 9 and $V_8$ |
+| [`data/weights.json`](data/weights.json) | $W_{I,J}$ for the six pairs $(3,3), \dots, (3,7), (4,4)$ and the computed $W_{3,8}$ and $W_{4,5}$, and the stratum sums $V_m$ of Tables 6, 7, and 9 and $V_8$, $V^{(4)}_5$ |
 | [`data/base_cases_10.json`](data/base_cases_10.json) | The 151 rank-three base cases on ten elements (lines, parameter count, $\chi$, solver used) |
 | [`data/base_cases_11.json`](data/base_cases_11.json) | The 16234 rank-three base cases on eleven elements, for $W_{3,8}$ (lines, $\chi$, method: exact or msolve) |
 | [`data/base_cases_4x4.json`](data/base_cases_4x4.json) | The 50 rank-four base cases of Section 8.1 (lines, planes, $\chi$) |
+| [`data/base_cases_4x5.json`](data/base_cases_4x5.json) | The 46737 rank-four base cases for $W_{4,5}$ (lines, planes, $\chi$, method: exact or msolve) |
 | [`data/strata_degree0.json`](data/strata_degree0.json) | The 9 rank-three and 7 rank-four strata of Sections 7.4 and 8.2, with $\chi$ and rank-four point counts |
 | [`data/counts_3x4.json`](data/counts_3x4.json), [`data/counts_3x5.json`](data/counts_3x5.json) | Point counts for Appendices A.1 and A.2 |
 | [`data/counts_bases3.json`](data/counts_bases3.json), [`data/counts_bases3_ext.json`](data/counts_bases3_ext.json), [`data/counts_bases4.json`](data/counts_bases4.json) | Point counts for Appendices A.3 and A.4 |

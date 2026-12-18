@@ -11,6 +11,7 @@ entries nonzero) whose matroid M_A has beta invariant s.  The weights known are
     W_{3,J}  for J = 3, ..., 7      Propositions 7.1, 7.4, 7.7, 7.8, 7.9     stored in data/weights.json
     W_{4,4}                         Proposition 8.4                           stored in data/weights.json
     W_{3,8}                         computed (README, not formally proved)    stored in data/weights.json
+    W_{4,5}                         computed (README, not formally proved)    stored in data/weights.json
 
 and W_{J,I} = W_{I,J}.  Since mldeg(I x J x K) is symmetric in I, J, K, a degree is known whenever two of the
 three sizes form one of these pairs.  `python -m ntwi_mldeg verify` recomputes the stored weights.
@@ -59,7 +60,8 @@ def weights(I, J):
 
 
 def stored_V(I, m):
-    """The printed weights V_m(s) of m distinct columns: (3, 6), (3, 7) (Tables 6, 7), (4, 3), (4, 4) (Table 9)."""
+    """The printed weights V_m(s) of m distinct columns: (3, 6), (3, 7) (Tables 6, 7), (4, 3), (4, 4) (Table 9), and
+    the computed (3, 8) and (4, 5)."""
     return _stored()[1][I, m]
 
 
