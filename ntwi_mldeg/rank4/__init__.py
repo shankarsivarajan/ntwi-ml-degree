@@ -75,14 +75,14 @@ def verify(check, log=print):
     """Proposition 8.4: W_{4,4}, and the 50 base cases of Section 8.1."""
     Vs, found, _ = compute(log)
     check("Proposition 8.4: W_4,4 as in data/weights.json", W_from_V(Vs, 4) == weights(4, 4)[0])
-    check("Table 9: V^(4)_3 and V^(4)_4 as printed", Vs[3] == stored_V(4, 3) and Vs[4] == stored_V(4, 4))
+    check("Table 10: V^(4)_3 and V^(4)_4 as printed", Vs[3] == stored_V(4, 3) and Vs[4] == stored_V(4, 4))
     graphs = [(R.graph(to_m4(b)), b["chi"]) for b in stored_bases()]
     match = []
     for M, v in found:
         G = R.graph(M)
         hit = [c for H, c in graphs if GraphMatcher(G, H, node_match=lambda a, b: a["c"] == b["c"]).is_isomorphic()]
         match.append(len(hit) == 1 and hit[0] == v)
-    check("Section 8.1 / Table 8: 50 base cases, 19 with chi != 0, as in data/base_cases_4x4.json",
+    check("Section 8.1 / Table 9: 50 base cases, 19 with chi != 0, as in data/base_cases_4x4.json",
           len(found) == 50 and all(match) and sum(1 for _, v in found if v) == 19, f"{len(found)} base cases")
 
 
