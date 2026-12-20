@@ -60,7 +60,7 @@ def weights(I, J):
 
 
 def stored_V(I, m):
-    """The printed weights V_m(s) of m distinct columns: (3, 6), (3, 7) (Tables 6, 7), (4, 3), (4, 4) (Table 9), and
+    """The printed weights V_m(s) of m distinct columns: (3, 6), (3, 7) (Tables 6, 7), (4, 3), (4, 4) (Table 10), and
     the computed (3, 8) and (4, 5)."""
     return _stored()[1][I, m]
 

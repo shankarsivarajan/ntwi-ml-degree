@@ -26,12 +26,12 @@ VERIFY = {
     "w36": ("Proposition 7.8, Table 6: W_3,6 and the four strata of nine points", "2 minutes", None),
     "w37": ("Proposition 7.9, Table 7: W_3,7, with the 151 ten-element base values (data/base_cases_10.json; "
             "recomputed with --from-scratch)", "8 minutes", None),
-    "w38": ("W_3,8 (computed; see README): the recursion with the 16234 eleven-element base values of "
+    "w38": ("Computation 7.10, Table 8: W_3,8, by the recursion with the 16234 eleven-element base values of "
             "data/base_cases_11.json", "10 minutes", None),
-    "w44": ("Proposition 8.4, Tables 8, 9: W_4,4, by the rank-four recursion, all 50 base cases computed",
+    "w44": ("Proposition 8.4, Tables 9, 10: W_4,4, by the rank-four recursion, all 50 base cases computed",
             "2 minutes", lambda c, log, o: _rank4().verify(c, log)),
-    "formulas": ("Table 3, formulas (4)-(6), (10), Propositions 6.2, 7.8, 7.9, 8.4, Corollaries 7.10, 8.5, "
-                 "Section 7.6, Section 9: everything printed that follows from the weights", "seconds",
+    "formulas": ("Table 3, formulas (4)-(6), (10), Propositions 6.2, 7.8, 7.9, 8.4, Corollaries 7.11, 8.6, "
+                 "Section 7.7, Section 9: everything printed that follows from the weights", "seconds",
                  lambda c, log, o: _derived().verify_formulas(c, log)),
 }
 CHECK = {
@@ -57,9 +57,9 @@ CHECK = {
                "in J and K", "10 seconds", lambda c, log, o: _counts().check_binary(c, log)),
     "example42": ("Example 4.2: the point counts for the line of structural zeros", "10 seconds",
                   lambda c, log, o: _counts().check_example(c, log)),
-    "counts34": ("Appendix A.1, Table 10: W_3,4 and W_4,3 from point counts (stored; --recount: 1 hour)", "seconds",
+    "counts34": ("Appendix A.1, Table 12: W_3,4 and W_4,3 from point counts (stored; --recount: 1 hour)", "seconds",
                  lambda c, log, o: _counts().check_34(c, log, o["recount"])),
-    "counts35": ("Appendix A.2, Table 11: W_3,5 from point counts, rho(q), the Mobius-Kantor strata (stored; "
+    "counts35": ("Appendix A.2, Table 13: W_3,5 from point counts, rho(q), the Mobius-Kantor strata (stored; "
                  "--recount: 6 hours on 32 cores)", "1 minute",
                  lambda c, log, o: _counts().check_35(c, log, o["recount"])),
     "counts-bases3": ("Appendix A.3: chi of the 12 + 151 rank-three base cases from point counts (stored; "

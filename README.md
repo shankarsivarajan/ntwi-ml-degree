@@ -12,7 +12,7 @@ $$
 \mathrm{mldeg}(I\times J\times K) = (-1)^{(I-1)(J-1)} \sum_s W_{I,J}(s)\, s^K,
 $$
 
-where the integer weights $W_{I,J}(s)$ are the Euler characteristics of the sets of $I \times J$ matrices whose matroid has beta invariant $s$. The paper determines $W_{2,J}$ for all $J$ (Corollary 5.3), as well as $W_{3,3}$, $W_{3,4}$, $W_{3,5}$, $W_{3,6}$, $W_{3,7}$, and $W_{4,4}$ (Propositions 7.1, 7.4, 7.7–7.9, and 8.4). Because $\mathrm{mldeg}(I \times J \times K)$ is symmetric in $I$, $J$, and $K$, these weights determine the ML degree for every three-way format in which at least two dimensions belong to one of these pairs.
+where the integer weights $W_{I,J}(s)$ are the Euler characteristics of the sets of $I \times J$ matrices whose matroid has beta invariant $s$. The paper determines $W_{2,J}$ for all $J$ (Corollary 5.3), as well as $W_{3,3}$, $W_{3,4}$, $W_{3,5}$, $W_{3,6}$, $W_{3,7}$, and $W_{4,4}$ (Propositions 7.1, 7.4, 7.7–7.9, and 8.4). It also gives $W_{3,8}$ and $W_{4,5}$ as Computations 7.10 and 8.5: values obtained by computer calculations that do not amount to a proof (see [below](#computations-38-45)). Because $\mathrm{mldeg}(I \times J \times K)$ is symmetric in $I$, $J$, and $K$, these weights determine the ML degree for every three-way format in which at least two dimensions belong to one of these pairs.
 
 ## Installation
 
@@ -126,7 +126,7 @@ $$
 \end{aligned}
 $$
 
-**$3\times 8\times K$** (computed, not proved; see [below](#weights-computed-after-the-paper))
+**$3\times 8\times K$** (Computation 7.10; not proved, see [below](#computations-38-45))
 
 $$
 \begin{aligned}
@@ -154,7 +154,7 @@ $$
 \end{aligned}
 $$
 
-**$4\times 5\times K$** (computed, not proved; see [below](#weights-computed-after-the-paper))
+**$4\times 5\times K$** (Computation 8.5; not proved, see [below](#computations-38-45))
 
 $$
 \begin{aligned}
@@ -172,46 +172,50 @@ $$
 
 ### Small values (Table 3)
 
-The resulting ML degrees for $K = 2, \dots, 7$ (Table 3 of the paper, together with the $2 \times J \times K$ rows):
+The resulting ML degrees for $K = 2, \dots, 7$ (Table 3 of the paper, together with the $2 \times J \times K$ rows). The $3\times 8\times K$ and $4\times 5\times K$ rows come from Computations 7.10 and 8.5; by symmetry, their entries for $K \le 7$ and $K \le 4$, respectively, are proved:
 
-| Format | $K = 2$ | $K = 3$ | $K = 4$ | $K = 5$ | $K = 6$ | $K = 7$ |
-|---|---:|---:|---:|---:|---:|---:|
-| $2\times 2\times K$ | 3 | 7 | 15 | 31 | 63 | 127 |
-| $2\times 3\times K$ | 7 | 31 | 115 | 391 | 1267 | 3991 |
-| $2\times 4\times K$ | 15 | 115 | 675 | 3451 | 16275 | 72955 |
-| $2\times 5\times K$ | 31 | 391 | 3451 | 25231 | 164731 | 999391 |
-| $2\times 6\times K$ | 63 | 1267 | 16275 | 164731 | 1441923 | 11467387 |
-| $2\times 7\times K$ | 127 | 3991 | 72955 | 999391 | 11467387 | 116914351 |
-| $3\times 3\times K$ | 31 | 511 | 5755 | 52711 | 426811 | 3192631 |
-| $3\times 4\times K$ | 115 | 5755 | 172951 | 3797491 | 68382295 | 1078502755 |
-| $3\times 5\times K$ | 391 | 52711 | 3797491 | 183308911 | 6785333491 | 209126347711 |
-| $3\times 6\times K$ | 1267 | 426811 | 68382295 | 6785333491 | 486261533527 | 27692462846371 |
-| $3\times 7\times K$ | 3991 | 3192631 | 1078502755 | 209126347711 | 27692462846371 | 2790121140243151 |
-| $4\times 4\times K$ | 675 | 172951 | 21353871 | 1705024111 | 101323813695 | 4889010715471 |
+| Format              | $K = 2$ | $K = 3$  | $K = 4$     | $K = 5$       | $K = 6$          | $K = 7$            |
+| ------------------- | -------:| --------:| -----------:| -------------:| ----------------:| ------------------:|
+| $2\times 2\times K$ | 3       | 7        | 15          | 31            | 63               | 127                |
+| $2\times 3\times K$ | 7       | 31       | 115         | 391           | 1267             | 3991               |
+| $2\times 4\times K$ | 15      | 115      | 675         | 3451          | 16275            | 72955              |
+| $2\times 5\times K$ | 31      | 391      | 3451        | 25231         | 164731           | 999391             |
+| $2\times 6\times K$ | 63      | 1267     | 16275       | 164731        | 1441923          | 11467387           |
+| $2\times 7\times K$ | 127     | 3991     | 72955       | 999391        | 11467387         | 116914351          |
+| $3\times 3\times K$ | 31      | 511      | 5755        | 52711         | 426811           | 3192631            |
+| $3\times 4\times K$ | 115     | 5755     | 172951      | 3797491       | 68382295         | 1078502755         |
+| $3\times 5\times K$ | 391     | 52711    | 3797491     | 183308911     | 6785333491       | 209126347711       |
+| $3\times 6\times K$ | 1267    | 426811   | 68382295    | 6785333491    | 486261533527     | 27692462846371     |
+| $3\times 7\times K$ | 3991    | 3192631  | 1078502755  | 209126347711  | 27692462846371   | 2790121140243151   |
+| $3\times 8\times K$ | 12355   | 22628875 | 15497224711 | 5650363511491 | 1332984432644935 | 229552248604148275 |
+| $4\times 4\times K$ | 675     | 172951   | 21353871    | 1705024111    | 101323813695     | 4889010715471      |
+| $4\times 5\times K$ | 3451    | 3797491  | 1705024111  | 431957838091  | 74787346887151   | 9854706567079291   |
 
-### Weights computed after the paper
+<a id="computations-38-45"></a>
 
-The repository also contains $W_{3,8}$ and $W_{4,5}$, so `ntwi-mldeg` gives $\mathrm{mldeg}(3\times 8\times K)$ and $\mathrm{mldeg}(4\times 5\times K)$ for every $K$:
+### The $3\times 8$ and $4\times 5$ computations
+
+Computations 7.10 and 8.5 of the paper give $W_{3,8}$ (Table 8) and $W_{4,5}$ (Table 11), so `ntwi-mldeg` gives $\mathrm{mldeg}(3\times 8\times K)$ and $\mathrm{mldeg}(4\times 5\times K)$ for every $K$:
 
 ```console
 $ ntwi-mldeg 3 8 8
 mldeg(3 x 8 x 8) = 31235348823066292471
-  from W_3,8 (computed; see README) and Theorem 2.1 with K = 8
+  from W_3,8 (Computation 7.10) and Theorem 2.1 with K = 8
 ```
 
-Each comes from the same deletion recursion as the paper's weights of the same rank, with base values stored with the method used for each:
+They come from the same deletion recursions as the weights of the same rank (Sections 7.6 and 8.3 of the paper). Each base value is stored together with the method that produced it:
 
-| Weights | Base cases | exact | msolve | Leading weight |
-| --- | --- | ---: | ---: | --- |
-| $W_{3,8}$ | [`data/base_cases_11.json`](data/base_cases_11.json) | 15288 | 946 | $164920767258240$ at $s = 36$ |
-| $W_{4,5}$ | [`data/base_cases_4x5.json`](data/base_cases_4x5.json) | 40869 | 5868 | $350488832544$ at $s = 35$ |
+| Weights   | Base cases                                             | exact | msolve | Leading weight                |
+| --------- | ------------------------------------------------------ | -----:| ------:| ----------------------------- |
+| $W_{3,8}$ | [`data/base_cases_11.json`](data/base_cases_11.json)   | 15288 | 946    | $164920767258240$ at $s = 36$ |
+| $W_{4,5}$ | [`data/base_cases_4x5.json`](data/base_cases_4x5.json) | 40869 | 5868   | $350488832544$ at $s = 35$    |
 
-- **exact**: computed in exact arithmetic, as for the base cases in the paper;
-- **msolve**: $\chi = (-1)^{\dim}$ times the number of critical points of a generic master function on $X(M)$, which is smooth here (Huh's theorem). The count was done with [msolve](https://msolve.lip6.fr) modulo a large prime.
+- **exact**: computed in exact arithmetic, like the base cases of the proved weights;
+- **msolve**: $\chi = (-1)^{\dim}$ times the number of critical points of a generic master function on $X(M)$ (Huh's theorem), computed as the degree of the zero-dimensional critical ideal over $\overline{\mathbb{F}}_p$ with [msolve](https://msolve.lip6.fr) modulo a prime near $2^{30}$. For $W_{3,8}$ the realization spaces are smooth by Corey and Luber; for $W_{4,5}$ smoothness of the resulting hypersurface pieces was checked with msolve over $\mathbb{Q}$ (see Sections 7.6 and 8.3 of the paper for the splitting details).
 
-These values are not formally proved, so the two weight vectors are computations, not theorems. The leading weights are, up to sign, the ML degrees of the very affine varieties $X(3,11)$ and $X(4,9)$.
+What is not proved is that each count modulo a prime equals the count over $\mathbb{C}$, that the random exponents are generic, and—for $W_{4,5}$—that the msolve smoothness checks over $\mathbb{Q}$ hold without independent certification. That is why the two weight vectors are Computations, not theorems. Up to sign, the leading weights are the ML degrees of the very affine varieties $X(3,11)$ and $X(4,9)$.
 
-`ntwi-mldeg verify w38` recomputes $W_{3,8}$ from the stored base values. `ntwi-mldeg check w38` and `check w45` compare the weights with the proved ones (for $K \le 7$ and $K \le 4$). None of these tests the base values themselves.
+The `msolve` driver scripts are not bundled here; `data/base_cases_11.json` and `data/base_cases_4x5.json` store the base values with their source (`exact` or `msolve`). `ntwi-mldeg verify w38` recomputes $W_{3,8}$ from those stored values (there is no `verify w45` target), while `ntwi-mldeg check w38` and `check w45` compare both weight vectors against the proved ones for $K \le 7$ and $K \le 4$. None of these commands tests the stored base values themselves.
 
 ## Verifying the weights
 
@@ -223,23 +227,22 @@ ntwi-mldeg list              # list all verify and check targets
 
 `verify` recomputes each weight vector in exact arithmetic by the method of its proof and compares it against `data/weights.json` and the values printed in the paper. Each statement checked is reported as `ok` or `FAIL`, ending with a summary count (`n/n statements passed`). Default targets run in seconds to a few minutes (`ntwi-mldeg list` prints per-target estimates).
 
-| Target     | Statements covered                                                                                                    | Method                                                                       |
-| ---------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `w33`      | Proposition 7.1                                                                                                       | Fibering over a column                                                       |
-| `w34`      | Lemmas 7.2, 7.3, Proposition 7.4, Table 4                                                                             | Column recursion over the arrangement $\mathcal A_2(v)$                      |
-| `w35`      | Lemma 7.5, Propositions 7.6, 7.7, Table 5                                                                             | Deletion recursion on rank-three matroid strata                              |
-| `w36`      | Proposition 7.8, Table 6                                                                                              | Deletion recursion on rank-three matroid strata                              |
-| `w37`      | Proposition 7.9, Table 7                                                                                              | Deletion recursion on rank-three matroid strata (151 ten-element base cases) |
-| `w44`      | Lemmas 8.1, 8.2, Propositions 8.3, 8.4, Tables 8, 9                                                                   | Deletion recursion on rank-four matroid strata                               |
-| `formulas` | Table 3, formulas (4)–(6), (10), Proposition 6.2, Corollaries 7.10, 8.5, Section 7.6, evidence for Conjecture 9.1     | Exact arithmetic from the weights                                            |
+| Target     | Statements covered                                                                                                | Method                                                                                                                                       |
+| ---------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `w33`      | Proposition 7.1                                                                                                   | Fibering over a column                                                                                                                       |
+| `w34`      | Lemmas 7.2, 7.3, Proposition 7.4, Table 4                                                                         | Column recursion over the arrangement $\mathcal{A}_2(v)$                                                                                      |
+| `w35`      | Lemma 7.5, Propositions 7.6, 7.7, Table 5                                                                         | Deletion recursion on rank-three matroid strata                                                                                              |
+| `w36`      | Proposition 7.8, Table 6                                                                                          | Deletion recursion on rank-three matroid strata                                                                                              |
+| `w37`      | Proposition 7.9, Table 7                                                                                          | Deletion recursion on rank-three matroid strata (151 ten-element base cases)                                                                 |
+| `w38`      | Computation 7.10, Table 8 (not a proof: base values as stored)                                                    | Deletion recursion on rank-three matroid strata (16234 eleven-element base values from [`data/base_cases_11.json`](data/base_cases_11.json)) |
+| `w44`      | Lemmas 8.1, 8.2, Propositions 8.3, 8.4, Tables 9, 10                                                              | Deletion recursion on rank-four matroid strata                                                                                               |
+| `formulas` | Table 3, formulas (4)–(6), (10), Proposition 6.2, Corollaries 7.11, 8.6, Section 7.7, evidence for Conjecture 9.1 | Exact arithmetic from the weights                                                                                                            |
 
-Every target is computed from scratch except the 151 ten-element base cases in `w37`, which are read by default from [`data/base_cases_10.json`](data/base_cases_10.json) because recomputing all of them takes hours. Pass `--from-scratch` to recompute them as well, and `--procs N` to set the number of parallel workers (default `24`):
+All targets except `w37` and `w38` are computed from scratch (including the 50 base cases of `w44`, which are also stored in [`data/base_cases_4x4.json`](data/base_cases_4x4.json) for reference and for the independent checks). By default, `w37` reads its 151 ten-element base cases from [`data/base_cases_10.json`](data/base_cases_10.json) because recomputing all of them takes hours, while `w38` always reads its stored base values from [`data/base_cases_11.json`](data/base_cases_11.json). Pass `--from-scratch` to recompute the `w37` base cases, and `--procs N` to set the number of parallel workers (default `24`):
 
 ```bash
 ntwi-mldeg verify w37 --from-scratch --procs 24
 ```
-
-The 50 base cases for `w44` are always recomputed from scratch; [`data/base_cases_4x4.json`](data/base_cases_4x4.json) stores them for reference and for the independent checks.
 
 ## Independent checks
 
@@ -250,20 +253,22 @@ ntwi-mldeg check consistency # run a single check target
 
 `check` runs the independent confirmations described in the paper. These rely on methods separate from the proofs (such as structural consistency and finite-field point counts) and are not part of the proofs themselves. By default, each target runs in seconds to a few minutes.
 
-| Target          | Statements covered                                                                                                                                                                     |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `consistency`   | Sections 7.4, 7.5, 8.2: symmetry of Table 3, values for $K = 1$ and $K = 2$, sums of the weights                                                                                       |
-| `recursion`     | Sections 7.4, 8.2: rank-three recursion recovers $W_{3,3}, W_{3,4}$, and rank-four recursion recovers $W_{4,2}, W_{4,3}$                                                                |
-| `bases3`        | Section 7.3: the 12 base cases of Table 5 evaluated by two independent solvers                                                                                                         |
-| `direct`        | Section 7.3: direct evaluation of 150 strata encountered by the recursion                                                                                                                |
-| `bases4`        | Section 8.2: the 50 rank-four base cases evaluated from a second parametrization                                                                                                        |
-| `degree0`       | Sections 7.4, 8.2: $\chi(X(M))$ for the 16 strata listed with ML degree 0 by Agostini et al.                                                                                           |
-| `binary`        | Corollaries 5.2, 5.3: $W_{2,J}$ from point counts over $\mathbb F_p$ with $\beta$ computed from its definition ($J \le 5$), and symmetry of $\mathrm{mldeg}(2\times J\times K)$ in $J$ and $K$ |
-| `example42`     | Example 4.2: point counts for the line of structural zeros                                                                                                                             |
-| `counts34`      | Appendix A.1, Table 10: $W_{3,4}$ and $W_{4,3}$ from point counts over $\mathbb F_p$                                                                                                   |
-| `counts35`      | Appendix A.2, Table 11: $W_{3,5}$ from point counts over $\mathbb F_q$, and the term $\rho(q)$                                                                                         |
-| `counts-bases3` | Appendix A.3: Euler characteristics of the rank-three base cases from point counts                                                                                                     |
-| `counts-bases4` | Appendix A.4: Euler characteristics of the rank-four base cases from point counts                                                                                                      |
+| Target          | Statements covered                                                                                                                                                                             |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `consistency`   | Sections 7.4, 7.5, 8.2: symmetry of Table 3, values for $K = 1$ and $K = 2$, sums of the weights                                                                                               |
+| `recursion`     | Sections 7.4, 8.2: rank-three recursion recovers $W_{3,3}$, $W_{3,4}$, and rank-four recursion recovers $W_{4,2}$, $W_{4,3}$                                                                    |
+| `w38`           | Computation 7.10: $K = 1, 2$ and symmetry with the proved weights for $K \le 7$; sums of the weights; $\sum_s V_8(s) = -7!$, $V_8(s) = 0$ for $s < 8$, $V_8(8) = -3\cdot 7!$                   |
+| `w45`           | Computation 8.5: $K = 1, 2$ and symmetry with the proved weights for $K \le 4$; sums of the weights; $\sum_s V^{(4)}_5(s) = 4!$                                                                |
+| `bases3`        | Section 7.3: the 12 base cases of Table 5 evaluated by two independent solvers                                                                                                                 |
+| `direct`        | Section 7.3: direct evaluation of 150 strata encountered by the recursion                                                                                                                      |
+| `bases4`        | Section 8.2: the 50 rank-four base cases evaluated from a second parametrization                                                                                                               |
+| `degree0`       | Sections 7.4, 8.2: $\chi(X(M))$ for the 16 strata listed with ML degree 0 by Agostini et al.                                                                                                   |
+| `binary`        | Corollaries 5.2, 5.3: $W_{2,J}$ from point counts over $\mathbb{F}_p$ with $\beta$ computed from its definition ($J \le 5$), and symmetry of $\mathrm{mldeg}(2\times J\times K)$ in $J$ and $K$ |
+| `example42`     | Example 4.2: point counts for the line of structural zeros                                                                                                                                     |
+| `counts34`      | Appendix A.1, Table 12: $W_{3,4}$ and $W_{4,3}$ from point counts over $\mathbb{F}_p$                                                                                                           |
+| `counts35`      | Appendix A.2, Table 13: $W_{3,5}$ from point counts over $\mathbb{F}_q$, and the term $\rho(q)$                                                                                                 |
+| `counts-bases3` | Appendix A.3: Euler characteristics of the rank-three base cases from point counts                                                                                                             |
+| `counts-bases4` | Appendix A.4: Euler characteristics of the rank-four base cases from point counts                                                                                                              |
 
 By default, the point-count checks (`counts*`) read precomputed counts from `data/counts_*.json`. Passing `--recount` recomputes them first, which takes hours for most targets (use `--procs N` to adjust parallelism). The 16 degree-0 strata are stored as matroids in [`data/strata_degree0.json`](data/strata_degree0.json).
 
@@ -271,30 +276,30 @@ By default, the point-count checks (`counts*`) read precomputed counts from `dat
 
 ### Data (`data/`)
 
-| File | Contents |
-| --- | --- |
-| [`data/weights.json`](data/weights.json) | $W_{I,J}$ for the six pairs $(3,3), \dots, (3,7), (4,4)$ and the computed $W_{3,8}$ and $W_{4,5}$, and the stratum sums $V_m$ of Tables 6, 7, and 9 and $V_8$, $V^{(4)}_5$ |
-| [`data/base_cases_10.json`](data/base_cases_10.json) | The 151 rank-three base cases on ten elements (lines, parameter count, $\chi$, solver used) |
-| [`data/base_cases_11.json`](data/base_cases_11.json) | The 16234 rank-three base cases on eleven elements, for $W_{3,8}$ (lines, $\chi$, method: exact or msolve) |
-| [`data/base_cases_4x4.json`](data/base_cases_4x4.json) | The 50 rank-four base cases of Section 8.1 (lines, planes, $\chi$) |
-| [`data/base_cases_4x5.json`](data/base_cases_4x5.json) | The 46737 rank-four base cases for $W_{4,5}$ (lines, planes, $\chi$, method: exact or msolve) |
-| [`data/strata_degree0.json`](data/strata_degree0.json) | The 9 rank-three and 7 rank-four strata of Sections 7.4 and 8.2, with $\chi$ and rank-four point counts |
-| [`data/counts_3x4.json`](data/counts_3x4.json), [`data/counts_3x5.json`](data/counts_3x5.json) | Point counts for Appendices A.1 and A.2 |
-| [`data/counts_bases3.json`](data/counts_bases3.json), [`data/counts_bases3_ext.json`](data/counts_bases3_ext.json), [`data/counts_bases4.json`](data/counts_bases4.json) | Point counts for Appendices A.3 and A.4 |
+| File                                                                                                                                                                     | Contents                                                                                                                                                             |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`data/weights.json`](data/weights.json)                                                                                                                                 | $W_{I,J}$ for the six pairs $(3,3), \dots, (3,7), (4,4)$ and for $(3,8)$, $(4,5)$ (Computations 7.10, 8.5), and the stratum sums $V_m$ of Tables 6, 7, 8, 10, and 11 |
+| [`data/base_cases_10.json`](data/base_cases_10.json)                                                                                                                     | The 151 rank-three base cases on ten elements (lines, parameter count, $\chi$, solver used)                                                                          |
+| [`data/base_cases_11.json`](data/base_cases_11.json)                                                                                                                     | The 16234 rank-three base cases on eleven elements, for $W_{3,8}$ (lines, $\chi$, method: exact or msolve)                                                           |
+| [`data/base_cases_4x4.json`](data/base_cases_4x4.json)                                                                                                                   | The 50 rank-four base cases of Section 8.1 (lines, planes, $\chi$)                                                                                                   |
+| [`data/base_cases_4x5.json`](data/base_cases_4x5.json)                                                                                                                   | The 46737 rank-four base cases for $W_{4,5}$ (lines, planes, $\chi$, method: exact or msolve)                                                                        |
+| [`data/strata_degree0.json`](data/strata_degree0.json)                                                                                                                   | The 9 rank-three and 7 rank-four strata of Sections 7.4 and 8.2, with $\chi$ and rank-four point counts                                                              |
+| [`data/counts_3x4.json`](data/counts_3x4.json), [`data/counts_3x5.json`](data/counts_3x5.json)                                                                           | Point counts for Appendices A.1 and A.2                                                                                                                              |
+| [`data/counts_bases3.json`](data/counts_bases3.json), [`data/counts_bases3_ext.json`](data/counts_bases3_ext.json), [`data/counts_bases4.json`](data/counts_bases4.json) | Point counts for Appendices A.3 and A.4                                                                                                                              |
 
 ### Code (`ntwi_mldeg/`)
 
-| Module | Contents |
-| --- | --- |
-| [`ntwi_mldeg/weights.py`](ntwi_mldeg/weights.py) | Stored weights, $W_{2,J}$ (Corollary 5.3), and $\mathrm{mldeg}$ evaluation (Theorem 2.1) |
-| [`ntwi_mldeg/w33.py`](ntwi_mldeg/w33.py) | Proposition 7.1 ($W_{3,3}$ by fibering over a column) |
-| [`ntwi_mldeg/w34/`](ntwi_mldeg/w34) | Section 7.2 ($W_{3,4}$): Lemmas 7.2 (`plane.py`) and 7.3 (`fibre.py`), arrangement $\mathcal A_2(v)$ and its 53 curves (`vplane.py`), 738 intersection points in 344 Galois orbits (`orbits.py`), assembly of $W_{3,4}$ and Table 4 (`assemble.py`), and verification of assembly assumptions (`checks.py`) |
-| [`ntwi_mldeg/rank3/`](ntwi_mldeg/rank3) | Section 7.3 ($W_{3,5}$–$W_{3,7}$): deletion recursion (`recursion.py`), base cases (`bases.py`), $\chi$ from parametrizations (`param.py`, `nf.py`, and `general.py`), and point counts (`fpcount.py`, `pointcounts.py`) |
-| [`ntwi_mldeg/rank4/`](ntwi_mldeg/rank4) | Section 8 ($W_{4,4}$): deletion recursion (`recursion.py`), $\chi$ from a $\mathbb P^3$ parametrization (`param.py`), and point counts (`fpcount.py`) |
-| [`ntwi_mldeg/counts/`](ntwi_mldeg/counts) | Appendices A.1 and A.2: matrix point counts over $\mathbb F_p$ (`primes.py`) and $\mathbb F_q$ (`fq.py`), and analysis of the $3 \times 5$ counts (`three5.py`) |
-| [`ntwi_mldeg/derived.py`](ntwi_mldeg/derived.py) | Derived formulas and consistency checks that follow arithmetically from the weights |
+| Module                                           | Contents                                                                                                                                                                                                                                                                                                    |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`ntwi_mldeg/weights.py`](ntwi_mldeg/weights.py) | Stored weights, $W_{2,J}$ (Corollary 5.3), and $\mathrm{mldeg}$ evaluation (Theorem 2.1)                                                                                                                                                                                                                    |
+| [`ntwi_mldeg/w33.py`](ntwi_mldeg/w33.py)         | Proposition 7.1 ($W_{3,3}$ by fibering over a column)                                                                                                                                                                                                                                                       |
+| [`ntwi_mldeg/w34/`](ntwi_mldeg/w34)              | Section 7.2 ($W_{3,4}$): Lemmas 7.2 (`plane.py`) and 7.3 (`fibre.py`), arrangement $\mathcal{A}_2(v)$ and its 53 curves (`vplane.py`), 738 intersection points in 344 Galois orbits (`orbits.py`), assembly of $W_{3,4}$ and Table 4 (`assemble.py`), and verification of assembly assumptions (`checks.py`) |
+| [`ntwi_mldeg/rank3/`](ntwi_mldeg/rank3)          | Section 7.3 ($W_{3,5}$–$W_{3,7}$, and $W_{3,8}$ from stored base values): deletion recursion (`recursion.py`), base cases (`bases.py`), $\chi$ from parametrizations (`param.py`, `nf.py`, and `general.py`), and point counts (`fpcount.py`, `pointcounts.py`)                                             |
+| [`ntwi_mldeg/rank4/`](ntwi_mldeg/rank4)          | Section 8 ($W_{4,4}$; see above for $W_{4,5}$): deletion recursion (`recursion.py`), $\chi$ from a $\mathbb{P}^3$ parametrization (`param.py`), and point counts (`fpcount.py`)                                                                                                                              |
+| [`ntwi_mldeg/counts/`](ntwi_mldeg/counts)        | Appendices A.1 and A.2: matrix point counts over $\mathbb{F}_p$ (`primes.py`) and $\mathbb{F}_q$ (`fq.py`), and analysis of the $3 \times 5$ counts (`three5.py`)                                                                                                                                             |
+| [`ntwi_mldeg/derived.py`](ntwi_mldeg/derived.py) | Derived formulas and consistency checks that follow arithmetically from the weights                                                                                                                                                                                                                         |
 
-All proof computations are exact. Values at irrational special points are evaluated over their residue fields $\mathbb Q[t]/(h)$, or—in `w34`—via reduction modulo a split prime after verifying that the reduction preserves all relevant incidences.
+All proof computations are exact. Values at irrational special points are evaluated over their residue fields $\mathbb{Q}[t]/(h)$, or—in `w34`—via reduction modulo a split prime after verifying that the reduction preserves all relevant incidences.
 
 ## Related
 

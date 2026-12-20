@@ -1,5 +1,5 @@
 {
- "description": "The weights W_{I,J}(s), s = 1, 2, ..., of Theorem 2.1: mldeg(I x J x K) = (-1)^((I-1)(J-1)) sum_s W_{I,J}(s) s^K.  W_{2,J} is given for every J by Corollary 5.3 and is not stored; W_{J,I} = W_{I,J}.  V gives the weights V_m(s) of m distinct columns printed in Tables 6, 7, 9, and the computed V_8 (I = 3) and V_5 (I = 4).",
+ "description": "The weights W_{I,J}(s), s = 1, 2, ..., of Theorem 2.1: mldeg(I x J x K) = (-1)^((I-1)(J-1)) sum_s W_{I,J}(s) s^K.  W_{2,J} is given for every J by Corollary 5.3 and is not stored; W_{J,I} = W_{I,J}.  V gives the weights V_m(s) of m distinct columns printed in Tables 6, 7, 8, 10, and 11 (V_8 for I = 3 and V_5 for I = 4 are computational).",
  "W": {
   "3,3": {
    "statement": "Proposition 7.1",
@@ -132,7 +132,7 @@
    ]
   },
   "3,8": {
-   "statement": "computed; see README",
+   "statement": "Computation 7.10",
    "proved": false,
    "weights": [
     1,
@@ -174,7 +174,7 @@
    ]
   },
   "4,5": {
-   "statement": "computed; see README",
+   "statement": "Computation 8.5",
    "proved": false,
    "weights": [
     1,
@@ -260,7 +260,7 @@
    }
   },
   "4,3": {
-   "statement": "Table 9",
+   "statement": "Table 10",
    "weights": {
     "3": -22,
     "4": 222,
@@ -273,7 +273,7 @@
    }
   },
   "4,4": {
-   "statement": "Table 9",
+   "statement": "Table 10",
    "weights": {
     "4": -78,
     "5": 528,
@@ -295,7 +295,7 @@
    }
   },
   "3,8": {
-   "statement": "computed; see README",
+   "statement": "Computation 7.10",
    "weights": {
     "8": -15120,
     "13": 725760,
@@ -325,7 +325,7 @@
    }
   },
   "4,5": {
-   "statement": "computed; see README",
+   "statement": "Computation 8.5",
    "weights": {
     "5": 168,
     "6": 720,

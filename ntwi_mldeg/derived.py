@@ -2,7 +2,7 @@
 
 verify_formulas  every printed number computed from the weights: Table 3, formulas (4)-(6) and (10), the degrees
                  in Propositions 6.1, 7.8, 7.9, 8.4, the relation (8) between Tables 6, 7, 9 and the weights,
-                 Proposition 6.2, Corollaries 7.10 and 8.5, the formulas and values of Section 7.6, and the
+                 Proposition 6.2, Corollaries 7.11 and 8.6, the formulas and values of Section 7.7, and the
                  evidence for Conjecture 9.1 stated in Section 9
 check_consistency  the checks of Sections 7.1, 7.4, 7.5, 8.2 that need no computation beyond the weights:
                  symmetry of Table 3, the values for K = 1 and K = 2, sum_s W(s) = 0, sum_s V_m(s) = (-1)^(m-1) (m-1)!
@@ -82,25 +82,25 @@ def verify_formulas(check, log=print):
     check("Tables 6 and 7: W_3,6 and W_3,7 = sum_m S(J, m) V_m (8), with V_m, m <= 5, from W_3,m",
           all(_from_V(V3, J) == W(3, J) for J in (6, 7)))
     V4 = {1: {1: 1}, 2: {2: -7, 3: 12, 4: -6}, 3: stored_V(4, 3), 4: stored_V(4, 4)}
-    check("Table 9: W_4,4 = sum_m S(4, m) V^(4)_m with V^(4)_1, V^(4)_2, V^(4)_3 as in the caption",
+    check("Table 10: W_4,4 = sum_m S(4, m) V^(4)_m with V^(4)_1, V^(4)_2, V^(4)_3 as in the caption",
           _from_V(V4, 4) == W(4, 4))
-    # Proposition 6.2 and Corollaries 7.10, 8.5
+    # Proposition 6.2 and Corollaries 7.11, 8.6
     pairs = [(2, J) for J in range(2, 10)] + FORMATS
     check("Proposition 6.2: W_I,J(1) = 1 and W_I,J(2) = -S(I,2) S(J,2) for all known weights",
           all(W(I, J)[1] == 1 and W(I, J)[2] == -S(I, 2) * S(J, 2) for I, J in pairs))
-    check("Corollary 7.10: W_I,J(3) = 2 S(I,2) S(J,3) + 2 S(I,3) S(J,2) - 6 S(I,3) S(J,3) for all known weights",
+    check("Corollary 7.11: W_I,J(3) = 2 S(I,2) S(J,3) + 2 S(I,3) S(J,2) - 6 S(I,3) S(J,3) for all known weights",
           all(W(I, J).get(3, 0) == 2 * S(I, 2) * S(J, 3) + 2 * S(I, 3) * S(J, 2) - 6 * S(I, 3) * S(J, 3)
               for I, J in pairs))
     u44 = W(4, 4)[4] - (2 * 7 * (-6) + 36 * 6**2 + 2 * 6 * 6)
     w4 = all(36 * S(I, 3) * S(J, 3) - 6 * (S(I, 2) * S(J, 4) + S(I, 4) * S(J, 2))
              + 6 * (S(I, 3) * S(J, 4) + S(I, 4) * S(J, 3)) - 72 * S(I, 4) * S(J, 4) == W(I, J).get(4, 0)
              for I, J in pairs)
-    check("Corollary 8.5: U_4,4(4) = -72, and the formula for W_I,J(4) holds for all known weights", u44 == -72 and w4)
-    # Section 7.6
+    check("Corollary 8.6: U_4,4(4) = -72, and the formula for W_I,J(4) holds for all known weights", u44 == -72 and w4)
+    # Section 7.7
     f = {4: {3: 36, 4: -12}, 5: {3: -60, 4: 72, 5: 72}, 6: {3: 26, 4: 96, 6: -360}, 7: {4: -2088, 5: -2160, 7: 2160}}
-    check("Section 7.6: the formulas for W_3,J(4), ..., W_3,J(7), for J = 2..7",
+    check("Section 7.7: the formulas for W_3,J(4), ..., W_3,J(7), for J = 2..7",
           all(sum(c * S(J, m) for m, c in f[s].items()) == W(3, J).get(s, 0) for s in f for J in range(2, 8)))
-    check("Section 7.6: U_3,4(4) = 6; U_3,5(s) = 0 for s <= 6, U_3,6(s) = 0 for s <= 8, U_3,7(s) = 0 for s <= 10; "
+    check("Section 7.7: U_3,4(4) = 6; U_3,5(s) = 0 for s <= 6, U_3,6(s) = 0 for s <= 8, U_3,7(s) = 0 for s <= 10; "
           "U_3,5(7), U_3,6(9), U_3,7(11) nonzero",
           U3(4, 4) == 6 and all(U3(5, s) == 0 for s in range(1, 7)) and all(U3(6, s) == 0 for s in range(1, 9))
           and all(U3(7, s) == 0 for s in range(1, 11)) and all(U3(m, s) != 0 for m, s in ((5, 7), (6, 9), (7, 11))))

@@ -22,7 +22,7 @@ DATA = WEIGHTS_DATA / "counts_3x5.json"
 FIT = [5, 7, 11, 13, 17, 19, 23, 25, 29, 31]
 CHECK = [3, 9, 27, 37]
 
-# Appendix A, Table 11, as printed
+# Appendix A, Table 13, as printed
 P35 = [sp.Integer(1), 45 * (q - 2), 30 * (q - 2) * (3 * q - 4), 30 * (q**3 + 6 * q**2 - 49 * q + 68),
        (q - 3) * (3 * q**3 + 217 * q**2 - 666 * q + 800), 5 * (q - 3) * (5 * q**3 + 89 * q**2 - 369 * q + 114),
        10 * (q - 3) * (13 * q**3 + 139 * q**2 - 1372 * q + 2372),
@@ -170,11 +170,11 @@ def run(check, log=print, counts=None, mk_fields=(7, 9, 11, 13), recheck=(3, 5, 
     P, c = fit(counts)
     check("App A.2: the fit gives integer polynomials P_s and integers c_s",
           all(all(co.is_integer for co in sp.Poly(P[s], q).all_coeffs()) and c[s].is_integer for s in P))
-    check("Table 11: P_s(q) and c_s as printed", all(sp.expand(P[s] - P35[s - 1]) == 0 and c[s] == C35[s - 1] for s in P))
+    check("Table 13: P_s(q) and c_s as printed", all(sp.expand(P[s] - P35[s - 1]) == 0 and c[s] == C35[s - 1] for s in P))
     mism = [(x, s) for x in CHECK for s in P if P[s].subs(q, x) + c[s] * rho(x) != counts[x].get(s, 0)]
     check("App A.2: q = 3, 9, 27, 37 agree with P_s(q) + c_s rho(q) (not used in the fit)", not mism, str(mism or ""))
     check("App A.2: c_s = 0 for s <= 7", all(c[s] == 0 for s in range(1, 8)))
-    check("Table 11: sum_s P_s = (q-1)^8 and sum_s c_s = 0",
+    check("Table 13: sum_s P_s = (q-1)^8 and sum_s c_s = 0",
           sp.expand(sum(P.values()) - (q - 1) ** 8) == 0 and sum(c.values()) == 0)
     W = {s: int(P[s].subs(q, 1) + 2 * c[s]) for s in P}
     check("Table 2: W_3,5 = P_s(1) + 2 c_s as printed", W == W35, str(W))

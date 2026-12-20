@@ -2,7 +2,7 @@
 
     primes   N_s(p) for I x J matrices over a prime field (used for 3 x 4 and 4 x 3, Appendix A.1)
     fq       N_s(q) for 3 x J matrices over any finite field F_q, q a prime power (used for 3 x 5, Appendix A.2)
-    three5   the analysis of Appendix A.2: Table 11, the term rho(q), the Mobius-Kantor strata
+    three5   the analysis of Appendix A.2: Table 13, the term rho(q), the Mobius-Kantor strata
 
 The counts are stored in data/counts_3x4.json and data/counts_3x5.json; with recount=True they are recomputed
 (3 x 4 and 4 x 3: about an hour; 3 x 5: about 6 hours on 32 cores).
@@ -26,7 +26,7 @@ TABLE10 = [sp.Integer(1), 21 * (q - 2), (q - 2) * (25 * q - 39), 3 * (q**3 + 27 
 
 
 def check_34(check, log=print, recount=False):
-    """Appendix A.1: the counts for 3 x 4 matrices follow the polynomials of Table 10, whose values at 1 are W_{3,4};
+    """Appendix A.1: the counts for 3 x 4 matrices follow the polynomials of Table 12, whose values at 1 are W_{3,4};
     the counts for 4 x 3 matrices are the same."""
     stored = json.loads((DATA / "counts_3x4.json").read_text())
     cnt = {k: {int(p): {int(s): c for s, c in d.items()} for p, d in stored[k].items()} for k in ("3x4", "4x3")}
@@ -40,11 +40,11 @@ def check_34(check, log=print, recount=False):
                 log(f"  {I} x {J} over F_{p}: done")
         check("Appendix A.1: the recounted point counts equal data/counts_3x4.json", new == cnt)
     c34 = cnt["3x4"]
-    check("Table 10: N_s(p) is the printed polynomial for s = 1..10 and p = 7, 11, ..., 37",
+    check("Table 12: N_s(p) is the printed polynomial for s = 1..10 and p = 7, 11, ..., 37",
           sorted(c34) == PRIMES34 and all(c34[p].get(s, 0) == TABLE10[s - 1].subs(q, p)
                                           for p in PRIMES34 for s in range(1, 11)) and
           all(set(c34[p]) <= set(range(1, 11)) for p in PRIMES34))
-    check("Table 10: the polynomials sum to (q-1)^6 and their values at 1 are W_3,4",
+    check("Table 12: the polynomials sum to (q-1)^6 and their values at 1 are W_3,4",
           sp.expand(sum(TABLE10) - (q - 1) ** 6) == 0 and
           {s: int(P.subs(q, 1)) for s, P in enumerate(TABLE10, start=1)} == weights(3, 4)[0])
     check("Appendix A.1: the counts for 4 x 3 matrices equal those for 3 x 4 at every prime", cnt["4x3"] == c34)

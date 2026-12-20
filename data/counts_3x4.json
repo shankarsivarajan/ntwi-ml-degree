@@ -1,5 +1,5 @@
 {
- "description": "N_s(p) = #{A in T_{I,J}(F_p): beta(M_A) = s} for I x J = 3 x 4 and 4 x 3 (Appendix A.1, Table 10); keys p, then s.",
+ "description": "N_s(p) = #{A in T_{I,J}(F_p): beta(M_A) = s} for I x J = 3 x 4 and 4 x 3 (Appendix A.1, Table 12); keys p, then s.",
  "3x4": {
   "7": {
    "1": 1,
